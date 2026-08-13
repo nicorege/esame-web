@@ -1,0 +1,179 @@
+/* ============================================================
+   STILE TRAP / URBAN — completa Tailwind (via CDN)
+   ============================================================ */
+
+:root {
+  --bg: #06060a;
+  --bg-soft: #0d0d14;
+  --gold: #d4af37;
+  --chrome: linear-gradient(180deg, #f5f5f5 0%, #b8b8b8 45%, #6d6d6d 55%, #eaeaea 100%);
+  --accent: #ff2ec4; /* sovrascritto per-artista via JS */
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: #f4f4f5;
+  font-family: "Oswald", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---- Tipografia d'impatto ---- */
+.font-display { font-family: "Anton", "Oswald", sans-serif; letter-spacing: .5px; }
+.font-graff   { font-family: "Bebas Neue", "Anton", sans-serif; letter-spacing: 1px; }
+
+/* ---- Texture di sfondo notturna / underground ---- */
+.bg-grid {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255,46,196,.10), transparent 42%),
+    radial-gradient(circle at 85% 25%, rgba(0,240,255,.10), transparent 42%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.noise::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Testo neon / glow ---- */
+.text-glow { text-shadow: 0 0 18px var(--accent), 0 0 40px color-mix(in srgb, var(--accent) 45%, transparent); }
+.text-chrome {
+  background: var(--chrome);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: .5px rgba(255,255,255,.15);
+}
+.text-gold { color: var(--gold); text-shadow: 0 0 12px rgba(212,175,55,.5); }
+
+/* ---- Outline text (graffiti feel) ---- */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.55);
+}
+
+/* ---- Bottoni ---- */
+.btn-neon {
+  position: relative;
+  border: 1.5px solid var(--accent);
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  transition: transform .18s ease, box-shadow .25s ease, background .25s ease;
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+}
+.btn-neon:hover {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent);
+  transform: translateY(-2px);
+}
+.btn-neon:active { transform: translateY(0) scale(.98); }
+
+.btn-gold {
+  background: linear-gradient(180deg, #f7e493, #d4af37 55%, #9a7a1f);
+  color: #1a1400; font-weight: 700;
+  transition: transform .18s ease, box-shadow .25s ease, filter .2s ease;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,.35); filter: brightness(1.05); }
+.btn-gold:active { transform: translateY(0) scale(.98); }
+
+/* ---- Card artista ---- */
+.artist-card {
+  position: relative;
+  border: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(160deg, var(--bg-soft), #08080e);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease;
+  will-change: transform;
+}
+.artist-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 20px 60px -20px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.artist-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%);
+  opacity: 0; transition: opacity .35s ease; pointer-events: none;
+}
+.artist-card:hover::after { opacity: 1; }
+
+/* poster iniziali dell'artista al posto della foto */
+.artist-poster {
+  background:
+    radial-gradient(80% 80% at 30% 20%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%),
+    radial-gradient(80% 80% at 80% 90%, color-mix(in srgb, var(--accent2, #7a00ff) 55%, transparent), transparent 55%),
+    #0a0a12;
+}
+
+/* ---- Card prodotto ---- */
+.product-card {
+  border: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(165deg, #101018, #0a0a10);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 40px -18px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.product-emoji {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+}
+
+/* ---- Quantity stepper ---- */
+.qty-btn {
+  transition: background .15s ease, transform .1s ease;
+}
+.qty-btn:hover { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.qty-btn:active { transform: scale(.9); }
+
+/* ---- Ticker / marquee ---- */
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee__track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+/* ---- Cart drawer ---- */
+.drawer { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.drawer.closed { transform: translateX(100%); }
+
+/* ---- Spinner checkout ---- */
+.spinner {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 5px solid rgba(255,255,255,.12);
+  border-top-color: var(--accent);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* success check */
+.check-circle {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 2px solid var(--accent);
+  display: grid; place-items: center;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* utility scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* stato pagine */
+.page { display: none; }
+.page.active { display: block; }
+
+/* rispetta chi preferisce meno movimento */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  html { scroll-behavior: auto; }
+}
